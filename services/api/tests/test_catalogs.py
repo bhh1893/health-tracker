@@ -928,7 +928,7 @@ def test_a_new_restaurant_is_ate_out(client: TestClient) -> None:
     assert client.get(restaurant_url(restaurant)).json()["category"] == "ate_out"
 
 
-@pytest.mark.parametrize("category", ["ate_out", "drinks", "boba", "coffee", "dessert"])
+@pytest.mark.parametrize("category", ["ate_out", "boba", "coffee", "dessert"])
 def test_put_sets_the_category(client: TestClient, category: str) -> None:
     restaurant = uuid7()
 
@@ -941,7 +941,7 @@ def test_put_sets_the_category(client: TestClient, category: str) -> None:
 
 def test_put_without_a_category_replaces_it_with_ate_out(client: TestClient) -> None:
     """A PUT replaces the whole item, as for a Food's Nutrition."""
-    restaurant = create(client, "restaurants", "Corner bar", category="drinks")
+    restaurant = create(client, "restaurants", "Corner bar", category="boba")
 
     replaced = client.put(restaurant_url(restaurant), json={"name": "Corner bar"})
 
@@ -951,13 +951,13 @@ def test_put_without_a_category_replaces_it_with_ate_out(client: TestClient) -> 
 
 def test_a_retried_put_with_a_category_is_harmless(client: TestClient) -> None:
     restaurant = uuid7()
-    body = {"name": "Corner bar", "category": "drinks"}
+    body = {"name": "Corner bar", "category": "boba"}
 
     first = client.put(restaurant_url(restaurant), json=body)
     second = client.put(restaurant_url(restaurant), json=body)
 
     assert (first.status_code, second.status_code) == (201, 200)
-    assert second.json()["category"] == "drinks"
+    assert second.json()["category"] == "boba"
 
 
 def test_patch_changes_the_category_and_keeps_the_rest(client: TestClient) -> None:
@@ -972,12 +972,12 @@ def test_patch_changes_the_category_and_keeps_the_rest(client: TestClient) -> No
 
 @pytest.mark.parametrize("body", [{"name": "Corner tavern"}, {"category": None}, {}])
 def test_patch_without_a_category_keeps_it(client: TestClient, body: dict[str, Any]) -> None:
-    restaurant = create(client, "restaurants", "Corner bar", category="drinks")
+    restaurant = create(client, "restaurants", "Corner bar", category="boba")
 
     patched = client.patch(restaurant_url(restaurant), json=body)
 
     assert patched.status_code == 200, patched.text
-    assert patched.json()["category"] == "drinks"
+    assert patched.json()["category"] == "boba"
 
 
 @pytest.mark.parametrize("category", ["bar", "Drinks", "", 1])
@@ -996,19 +996,19 @@ def test_an_unknown_category_is_invalid(client: TestClient, method: str, categor
 
 def test_the_list_carries_each_category(client: TestClient) -> None:
     create(client, "restaurants", "Golden diner")
-    create(client, "restaurants", "Corner bar", category="drinks")
+    create(client, "restaurants", "Corner bar", category="boba")
 
     listed = client.get(url("restaurants")).json()
 
     assert {item["name"]: item["category"] for item in listed} == {
         "Golden diner": "ate_out",
-        "Corner bar": "drinks",
+        "Corner bar": "boba",
     }
 
 
 @pytest.mark.parametrize("table", ["foods", "exercises"])
 def test_only_restaurants_take_a_category(client: TestClient, table: str) -> None:
-    response = client.put(url(table, uuid7()), json={"name": "Oats", "category": "drinks"})
+    response = client.put(url(table, uuid7()), json={"name": "Oats", "category": "boba"})
 
     assert response.status_code == 422
 
@@ -1018,13 +1018,13 @@ def test_a_category_change_is_committed(
 ) -> None:
     restaurant = create(committing_client, "restaurants", "Corner bar")
 
-    committing_client.patch(restaurant_url(restaurant), json={"category": "drinks"})
+    committing_client.patch(restaurant_url(restaurant), json={"category": "boba"})
 
     with api_rw_engine.connect() as connection:
         category = connection.scalar(
             text("SELECT category FROM restaurants WHERE id = :id"), {"id": restaurant}
         )
-    assert category == "drinks"
+    assert category == "boba"
 
 
 def test_another_users_restaurant_cannot_be_recategorized(
@@ -1036,11 +1036,32 @@ def test_another_users_restaurant_cannot_be_recategorized(
         {"user": other},
     ).scalar_one()
 
-    put = client.put(restaurant_url(restaurant), json={"name": "Theirs", "category": "drinks"})
-    patch = client.patch(restaurant_url(restaurant), json={"category": "drinks"})
+    put = client.put(restaurant_url(restaurant), json={"name": "Theirs", "category": "boba"})
+    patch = client.patch(restaurant_url(restaurant), json={"category": "boba"})
 
     assert (put.status_code, patch.status_code) == (404, 404)
     stored = session.scalar(
         text("SELECT category FROM restaurants WHERE id = :id"), {"id": restaurant}
     )
     assert stored == "ate_out"
+
+
+# drinks was renamed boba (ADR 0041, amended): still accepted, never returned.
+
+
+@pytest.mark.parametrize("method", ["put", "patch"])
+def test_deprecated_drinks_is_stored_as_boba(
+    client: TestClient, session: Session, method: str
+) -> None:
+    restaurant = create(client, "restaurants", "Tea house")
+
+    response = client.request(
+        method, restaurant_url(restaurant), json={"name": "Tea house", "category": "drinks"}
+    )
+
+    assert response.status_code == 200, response.text
+    assert response.json()["category"] == "boba"
+    stored = session.scalar(
+        text("SELECT category FROM restaurants WHERE id = :id"), {"id": restaurant}
+    )
+    assert stored == "boba"

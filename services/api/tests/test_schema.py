@@ -358,7 +358,8 @@ def test_food_entry_values_are_checked(
     assert_rejected(caught, CHECK_VIOLATION, constraint)
 
 
-@pytest.mark.parametrize("category", ["bar", "Drinks", ""])
+# drinks was renamed boba (ADR 0041, amended): the API maps it, the database refuses it.
+@pytest.mark.parametrize("category", ["bar", "Drinks", "", "drinks"])
 def test_restaurant_category_is_checked(session: Session, user: UUID, category: str) -> None:
     with pytest.raises(IntegrityError) as caught:
         insert(session, "restaurants", user_id=user, name="Spot", category=category)

@@ -63,7 +63,7 @@ const dayCategories = (day: MealDay) =>
   );
 
 // What the filters keep, to end "N Days ..." or "No Days ...", e.g. `with a Food
-// or Restaurant matching "chicken"` or `with drinks`. Null with no filter.
+// or Restaurant matching "chicken"` or `with boba`. Null with no filter.
 function describeFilter(q: string, category: RestaurantCategory | null) {
   const parts = [
     ...(q === "" ? [] : [`with a Food or Restaurant matching "${q}"`]),

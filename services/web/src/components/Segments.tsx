@@ -44,7 +44,7 @@ export function Segments<T extends string>({
           className={`${
             compact
               ? "rounded-md px-2.5 py-1 text-sm"
-              : "flex-1 rounded-lg px-4 py-2 text-base"
+              : "flex-1 rounded-lg px-2 py-2 text-base whitespace-nowrap"
           } text-on-inset data-selected:bg-card data-selected:font-semibold data-selected:text-ink data-selected:shadow-sm`}
         >
           {option.label}

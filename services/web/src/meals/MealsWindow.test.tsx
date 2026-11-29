@@ -169,7 +169,7 @@ describe("the Day total", () => {
     const bar: RestaurantRef = {
       ...tacos,
       name: "Corner Bar",
-      category: "drinks",
+      category: "boba",
     };
     seedRestaurants(
       [cafe, bar],
@@ -184,9 +184,9 @@ describe("the Day total", () => {
     await waitFor(() => {
       expect(
         within(total)
-          .getAllByText(/^(ate out|drinks|dessert)$/)
+          .getAllByText(/^(ate out|boba|coffee|dessert)$/)
           .map((badge) => badge.textContent),
-      ).toEqual(["ate out", "drinks"]);
+      ).toEqual(["ate out", "boba"]);
     });
   });
 

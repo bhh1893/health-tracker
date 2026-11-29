@@ -17,7 +17,7 @@ from sqlalchemy.orm import Session
 from health_api.catalogs import (
     MAX_NAME_LENGTH,
     NO_NUL,
-    RestaurantCategory,
+    RestaurantCategoryInput,
     escape_like,
     normalize_name,
 )
@@ -131,7 +131,7 @@ def meal_days_router() -> APIRouter:
         from_day: Annotated[Day | None, Query(alias="from")] = None,
         to_day: Annotated[Day | None, Query(alias="to")] = None,
         q: Annotated[str, Query(max_length=MAX_NAME_LENGTH, pattern=NO_NUL)] = "",
-        category: RestaurantCategory | None = None,
+        category: RestaurantCategoryInput | None = None,
         cursor: str | None = None,
         limit: Annotated[int, Query(ge=1, le=MAX_DAY_PAGE_SIZE)] = DEFAULT_DAY_PAGE_SIZE,
     ) -> MealDayPage:

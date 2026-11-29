@@ -700,7 +700,7 @@ export interface components {
             /** Archived */
             archived?: boolean | null;
             /** Category */
-            category?: ("ate_out" | "drinks" | "boba" | "coffee" | "dessert") | null;
+            category?: (("ate_out" | "boba" | "coffee" | "dessert") | "drinks") | null;
             /** Name */
             name?: string | null;
         };
@@ -808,10 +808,10 @@ export interface components {
             allow_similar: boolean;
             /**
              * Category
+             * @description "drinks" is deprecated and means "boba"; it is never returned.
              * @default ate_out
-             * @enum {string}
              */
-            category: "ate_out" | "drinks" | "boba" | "coffee" | "dessert";
+            category: ("ate_out" | "boba" | "coffee" | "dessert") | "drinks";
             /** Name */
             name: string;
         };
@@ -863,7 +863,7 @@ export interface components {
              * Category
              * @enum {string}
              */
-            category: "ate_out" | "drinks" | "boba" | "coffee" | "dessert";
+            category: "ate_out" | "boba" | "coffee" | "dessert";
             /**
              * Id
              * Format: uuid
@@ -919,7 +919,7 @@ export interface components {
              * Category
              * @enum {string}
              */
-            category: "ate_out" | "drinks" | "boba" | "coffee" | "dessert";
+            category: "ate_out" | "boba" | "coffee" | "dessert";
             /**
              * Id
              * Format: uuid
@@ -2428,7 +2428,7 @@ export interface operations {
                 from?: string | null;
                 to?: string | null;
                 q?: string;
-                category?: ("ate_out" | "drinks" | "boba" | "coffee" | "dessert") | null;
+                category?: (("ate_out" | "boba" | "coffee" | "dessert") | "drinks") | null;
                 cursor?: string | null;
                 limit?: number;
             };

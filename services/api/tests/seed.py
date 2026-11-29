@@ -81,7 +81,7 @@ RESTAURANT_BASES = (
 # fmt: on
 # Most Restaurants are somewhere to eat (ADR 0041). Taken from the name, not drawn from the
 # random stream, so adding it left every other seeded row as it was.
-RESTAURANT_CATEGORIES = {"cafe": "dessert", "bistro": "drinks"}
+RESTAURANT_CATEGORIES = {"bistro": "boba", "cafe": "coffee", "deli": "dessert"}
 FOOD_NAMES = tuple(f"{style} {base}" for style in FOOD_STYLES for base in FOOD_BASES)
 EXERCISE_NAMES = tuple(f"{style} {base}" for style in EXERCISE_STYLES for base in EXERCISE_BASES)
 RESTAURANT_NAMES = tuple(
