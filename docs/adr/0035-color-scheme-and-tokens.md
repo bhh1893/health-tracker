@@ -25,11 +25,11 @@ The owner picked five colors, each with the text color that goes on it:
 | --- | --- | --- | --- | --- |
 | Brown | `#8b6a5b` | `#ffffff` | `action`, `on-fill` | buttons (including Recent Days' arrow), borders, icons, the Exercise chart line, `theme-color` |
 | Pink | `#eed9d4` | `#7d5556` | `restaurant`, `restaurant-soft`, `restaurant-ink`, `on-restaurant` | Restaurant buttons, names, the "ate out" badge and section, and Recent Days' Day rows (an exception: there pink is the list's color, not a Restaurant mark) |
-| Cream | `#f6efe9` | `#79685f` | `page`, `ink`, `muted`, `faint`, `action-ink` | the page and all plain text; cards are white |
+| Cream | `#f6efe9` | `#54443c` | `page`, `ink`, `muted`, `faint`, `action-ink` | the page and all plain text; cards are white |
 | Green | `#c0c9b4` | `#454f34` | `food`, `on-food` | Food buttons |
-| Ivory | `#e8ddcb` | `#66563f` | `inset`, `action-soft`, `on-inset` | toggles, stat tiles, the selected tab |
+| Ivory | `#e8ddcb` | `#4e4030` | `inset`, `action-soft`, `on-inset` | toggles, stat tiles, the selected tab |
 
-The owner's brown text `#ffebe0` was 4.22:1 on the brown, under AA, so text on brown is white (4.87:1) by the owner's choice. Every colored surface sets its own text color: the cream text color falls under 4.5:1 on ivory, pink and green. Derived, not in the palette: `card` white, the `edge` and `field` lines, `disabled`, `action-pressed`, `food-soft` `#e7ebe1` (a lighter green for the Day total) and the chart's Restaurant point `#b86d7a`. Tan (warnings, filter matches) and red are unchanged.
+The owner's brown text `#ffebe0` was 4.22:1 on the brown, under AA, so text on brown is white (4.87:1) by the owner's choice. Every colored surface sets its own text color: the cream text color falls under 4.5:1 on ivory, pink and green. The cream text color was `#79685f` (4.66:1 on the page); the owner found it too light, so it is `#54443c` (8.1:1) since 2026-11-29, and the ivory text color went from `#66563f` to `#4e4030` (7.5:1) to match. Derived, not in the palette: `card` white, the `edge` and `field` lines, `disabled`, `action-pressed`, `food-soft` `#e7ebe1` (a lighter green for the Day total) and the chart's Restaurant point `#b86d7a`. Tan (warnings, filter matches) and red are unchanged.
 
 ### Tokens
 

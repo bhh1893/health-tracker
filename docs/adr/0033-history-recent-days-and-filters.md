@@ -92,3 +92,11 @@ Changed after phone use, 2026-11-18.
 - **Layout:** Meals | Exercise is a full-width segmented toggle on its own row, styled like Add's Exercise | Meals switch. The Range moves down beside the search field: field three quarters, Range one quarter, both labelled.
 - **Ranges:** `7d` is added before `30d`, for "what did I do this week". The default stays `30d`.
 - **Recent Days has no visible title.** A heavier border sets the list apart instead. "Recent Days" stays the name in docs and code; screen readers hear the list as "Days".
+
+## Amendment: the filters stay pinned
+
+Changed 2026-11-29, at the owner's request: the page scrolled away the toggle and the filters, so changing a filter meant scrolling back up.
+
+- **Pinned:** the title, Meals | Exercise, the search field with the Range, and on Meals the Category chips. They stick to the top while the Dashboard and Recent Days scroll under them.
+- **Not pinned: the Dashboard.** Open, its chart and tiles would leave Recent Days a thin strip on a phone.
+- **Sticky, not a scroll box:** the page keeps its one scroll, like a Catalog page, so the phone's own gestures still work (tap the status bar to go to the top, Safari's bar collapses). A Day's top edge slides under the pinned area instead of the list sitting in a fixed frame.
