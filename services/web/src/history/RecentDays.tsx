@@ -150,7 +150,7 @@ interface DayRowProps {
   // The Home window the arrow opens the Day in: "/meals" or "/exercise".
   homePath: "/meals" | "/exercise";
   // On a Restaurant Day, its Restaurants' Categories (ADR 0041): each drawn as its
-  // icon after the title, and read out after it, e.g. "ate out, drinks".
+  // icon after the title, and read out after it, e.g. "dining, boba".
   categories?: readonly RestaurantCategory[];
   children: ReactNode;
 }
@@ -173,7 +173,7 @@ export function DayRow({
       <Heading level={2}>
         <Button
           slot="trigger"
-          // Spoken as "Friday (11/13/26), ate out": the spans alone would run
+          // Spoken as "Friday (11/13/26), dining": the spans alone would run
           // together. The colon is visual only, so the label leaves it out.
           aria-label={spoken}
           // -outline-offset-2 draws the focus ring inside the row, where the

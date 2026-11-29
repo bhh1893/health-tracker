@@ -31,16 +31,20 @@ describe("History in the URL", () => {
   it("reads each choice", () => {
     expect(
       parse(
-        "tab=meals&range=1y&id=e1&name=Bench+Press&q=chicken&category=drinks&dash=open",
+        "tab=meals&range=1y&id=e1&name=Bench+Press&q=chicken&category=boba&dash=open",
       ),
     ).toEqual({
       tab: "meals",
       range: "1y",
       exercise: { id: "e1", name: "Bench Press" },
       q: "chicken",
-      category: "drinks",
+      category: "boba",
       dash: true,
     });
+  });
+
+  it("opens a link from before drinks was renamed boba on Boba", () => {
+    expect(parse("category=drinks").category).toBe("boba");
   });
 
   it("falls back field by field on a hand-edited URL", () => {
@@ -104,7 +108,7 @@ describe("History in the URL", () => {
     "q=chicken",
     "tab=exercise&q=C%2B%2B",
     "category=ate_out",
-    "tab=exercise&category=drinks",
+    "tab=exercise&category=boba",
   ])("round-trips %j", (search) => {
     const query = parse(search);
     expect(parse(toHistoryParams(query).toString())).toEqual(query);

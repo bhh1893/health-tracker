@@ -25,7 +25,7 @@ export type CatalogItem = CatalogRef &
   >;
 
 // `category` is sent only to Restaurants, the one Catalog that has it. Left out, a
-// new Restaurant is ate out and a renamed one keeps its Category.
+// new Restaurant is dining and a renamed one keeps its Category.
 interface NewItem {
   id: string;
   name: string;

@@ -202,20 +202,20 @@ describe("Meals Recent Days", () => {
     ).toEqual(["Oats · Oats", "Banana"]);
   });
 
-  it("marks only a Restaurant Day as ate out, with its Restaurant", async () => {
+  it("marks only a Restaurant Day as dining, with its Restaurant", async () => {
     fakeMealDaysApi([restaurantDay(daysAgo(1)), foodsDay(daysAgo(2))]);
     renderAt("/history", <HistoryScreen />);
 
     expect(
       await screen.findByRole("button", {
-        name: `${formatDayTitle(daysAgo(1))}, ate out`,
+        name: `${formatDayTitle(daysAgo(1))}, dining`,
       }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: formatDayTitle(daysAgo(2)) }),
     ).toBeInTheDocument();
     expect(
-      within(recentDays()).getAllByRole("button", { name: /, ate out$/ }),
+      within(recentDays()).getAllByRole("button", { name: /, dining$/ }),
     ).toHaveLength(1);
     expect(within(recentDays()).getByText(cafe.name)).toBeInTheDocument();
   });
@@ -400,7 +400,7 @@ describe("the Meals filter", () => {
     ).toEqual(["Oats · Chicken breast"]);
     await userEvent.click(
       screen.getByRole("button", {
-        name: `${formatDayTitle(daysAgo(3))}, ate out`,
+        name: `${formatDayTitle(daysAgo(3))}, dining`,
       }),
     );
     // Every Restaurant of the Meal, in order, and the match is in the second.
@@ -470,7 +470,7 @@ describe("Restaurant Categories", () => {
     id: "0190a000-0000-7000-8000-000000000202",
     name: "Corner Bar",
     archived: false,
-    category: "drinks" as const,
+    category: "boba" as const,
   };
   const gelato = {
     id: "0190a000-0000-7000-8000-000000000203",
@@ -478,7 +478,7 @@ describe("Restaurant Categories", () => {
     archived: false,
     category: "dessert" as const,
   };
-  // Dinner, then drinks, as one Meal (ADR 0034).
+  // Dinner, then boba, as one Meal (ADR 0034).
   const nightOut = (day: string): MealDay => ({
     day,
     meals: [aRestaurantMeal([cafe, bar], { id: `${day}-1`, day })],
@@ -494,7 +494,7 @@ describe("Restaurant Categories", () => {
 
     expect(
       await screen.findByRole("button", {
-        name: `${formatDayTitle(daysAgo(1))}, ate out, drinks`,
+        name: `${formatDayTitle(daysAgo(1))}, dining, boba`,
       }),
     ).toBeInTheDocument();
     expect(
@@ -504,17 +504,17 @@ describe("Restaurant Categories", () => {
     ).toBeInTheDocument();
   });
 
-  it("names a Restaurant's Category to a screen reader, unless it is ate out", async () => {
+  it("names a Restaurant's Category to a screen reader, unless it is dining", async () => {
     fakeMealDaysApi([nightOut(daysAgo(1))]);
     renderAt("/history", <HistoryScreen />);
 
     await userEvent.click(
-      await screen.findByRole("button", { name: /, ate out, drinks$/ }),
+      await screen.findByRole("button", { name: /, dining, boba$/ }),
     );
 
     expect(
       within(recentDays()).getAllByRole("listitem").at(-1)?.textContent,
-    ).toBe("Corner Cafe · Corner Bar (drinks)");
+    ).toBe("Corner Cafe · Corner Bar (boba)");
   });
 
   it("keeps only the Days with a Restaurant of the chosen chip, and clears on a second tap", async () => {
@@ -527,28 +527,25 @@ describe("Restaurant Categories", () => {
     await screen.findByRole("button", { name: /, dessert$/ });
     const chips = screen.getByRole("group", { name: "Restaurant Category" });
 
-    await userEvent.click(
-      within(chips).getByRole("button", { name: "Drinks" }),
-    );
+    await userEvent.click(within(chips).getByRole("button", { name: "Boba" }));
 
     await waitFor(() => {
       expect(rowButtons()).toHaveLength(1);
     });
-    expect(rowButtons()[0]).toHaveAccessibleName(/, ate out, drinks$/);
-    expect(requests.at(-1)?.searchParams.get("category")).toBe("drinks");
-    expect(within(recentDays()).getByText("1 Day with drinks")).toBeVisible();
+    expect(rowButtons()[0]).toHaveAccessibleName(/, dining, boba$/);
+    expect(requests.at(-1)?.searchParams.get("category")).toBe("boba");
+    expect(within(recentDays()).getByText("1 Day with boba")).toBeVisible();
 
-    await userEvent.click(
-      within(chips).getByRole("button", { name: "Drinks" }),
-    );
+    await userEvent.click(within(chips).getByRole("button", { name: "Boba" }));
 
     await waitFor(() => {
       expect(rowButtons()).toHaveLength(3);
     });
     // From the cache: the unfiltered list was already loaded.
-    expect(
-      within(chips).getByRole("button", { name: "Drinks" }),
-    ).toHaveAttribute("aria-pressed", "false");
+    expect(within(chips).getByRole("button", { name: "Boba" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
   });
 
   it("opens a link with a Category and a filter on the Days that match both", async () => {
@@ -556,18 +553,18 @@ describe("Restaurant Categories", () => {
       nightOut(daysAgo(1)),
       dessertDay(daysAgo(2)),
     ]);
-    renderAt("/history?q=gelato&category=drinks", <HistoryScreen />);
+    renderAt("/history?q=gelato&category=boba", <HistoryScreen />);
 
     expect(
       await within(recentDays()).findByText(
-        'No Days with a Food or Restaurant matching "gelato" and with drinks.',
+        'No Days with a Food or Restaurant matching "gelato" and with boba.',
       ),
     ).toBeInTheDocument();
-    expect(requests.at(-1)?.searchParams.get("category")).toBe("drinks");
+    expect(requests.at(-1)?.searchParams.get("category")).toBe("boba");
     expect(
       within(
         screen.getByRole("group", { name: "Restaurant Category" }),
-      ).getByRole("button", { name: "Drinks" }),
+      ).getByRole("button", { name: "Boba" }),
     ).toHaveAttribute("aria-pressed", "true");
   });
 });

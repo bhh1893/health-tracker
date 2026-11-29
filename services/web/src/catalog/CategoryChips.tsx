@@ -8,7 +8,7 @@ interface CategoryChipsProps {
   onChange: (category: RestaurantCategory | null) => void;
 }
 
-// Ate out | Drinks | Dessert as filter chips (ADR 0041): one Category at a time, or
+// Dining | Boba | Coffee | Dessert as filter chips (ADR 0041): one Category at a time, or
 // none, since tapping the chosen chip clears it. Fragments, so each chip sits in
 // whatever row of chips holds them.
 export function CategoryChips({ value, onChange }: CategoryChipsProps) {

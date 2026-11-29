@@ -134,7 +134,7 @@ describe("the Day total", () => {
     expect(total).toHaveTextContent("2,130 cal");
     expect(total).toHaveTextContent("P 120 g · C 250 g · F 70 g");
     expect(total).not.toHaveTextContent("Incomplete");
-    expect(total).not.toHaveTextContent("ate out");
+    expect(total).not.toHaveTextContent("dining");
   });
 
   it("badges an Incomplete Day and says the real total is higher", async () => {
@@ -169,7 +169,7 @@ describe("the Day total", () => {
     const bar: RestaurantRef = {
       ...tacos,
       name: "Corner Bar",
-      category: "drinks",
+      category: "boba",
     };
     seedRestaurants(
       [cafe, bar],
@@ -184,9 +184,9 @@ describe("the Day total", () => {
     await waitFor(() => {
       expect(
         within(total)
-          .getAllByText(/^(ate out|drinks|dessert)$/)
+          .getAllByText(/^(dining|boba|coffee|dessert)$/)
           .map((badge) => badge.textContent),
-      ).toEqual(["ate out", "drinks"]);
+      ).toEqual(["dining", "boba"]);
     });
   });
 
@@ -195,7 +195,7 @@ describe("the Day total", () => {
     renderAt(PAST_URL, <MealsWindow />);
 
     const total = await dayTotal();
-    expect(within(total).getByText("ate out")).toBeInTheDocument();
+    expect(within(total).getByText("dining")).toBeInTheDocument();
     expect(total).toHaveTextContent("Not tracking, has become a cheat day.");
     // No numbers: the flat value would read like a real count.
     expect(total).not.toHaveTextContent(

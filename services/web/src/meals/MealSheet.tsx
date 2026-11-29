@@ -91,7 +91,7 @@ export function MealSheet({ day, saved, kind, onClose }: MealSheetProps) {
   }
 
   // The Catalog's own endpoints return the Category; a plain reference never
-  // reaches here, but would be ate out, as the API would make it.
+  // reaches here, but would be dining, as the API would make it.
   function addRestaurant({ id, name, archived, category }: CatalogItem) {
     setDraft((current) => ({
       ...current,

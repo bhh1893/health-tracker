@@ -57,7 +57,7 @@ The user's growing list of distinct Restaurants. A Restaurant Meal refers to one
 _Avoid_: Place, venue
 
 **Restaurant Category**:
-What a Restaurant is for: ate out, boba, coffee or dessert. Set per Restaurant, ate out unless the User changes it. Separate from a Meal's label.
+What a Restaurant is for: dining, boba, coffee or dessert. Set per Restaurant, dining unless the User changes it. Separate from a Meal's label.
 _Avoid_: Type, tag
 
 **Archived**:

@@ -220,13 +220,13 @@ def test_each_restaurant_of_a_meal_carries_its_category(client: TestClient) -> N
     """ADR 0041: a Meal is drawn with its Categories, without asking for each Restaurant."""
     dinner = catalog_item(client, "restaurants", "Golden diner")
     bar = uuid7()
-    client.put(f"/api/v1/restaurants/{bar}", json={"name": "Corner bar", "category": "drinks"})
+    client.put(f"/api/v1/restaurants/{bar}", json={"name": "Corner bar", "category": "boba"})
     meal = put(client, restaurants_body(dinner, bar))
 
     read = client.get(meal_url(meal["id"])).json()
 
-    assert [r["category"] for r in meal["restaurants"]] == ["ate_out", "drinks"]
-    assert [r["category"] for r in read["restaurants"]] == ["ate_out", "drinks"]
+    assert [r["category"] for r in meal["restaurants"]] == ["ate_out", "boba"]
+    assert [r["category"] for r in read["restaurants"]] == ["ate_out", "boba"]
     assert read["restaurant"]["category"] == "ate_out"
 
 
@@ -246,7 +246,7 @@ def test_a_meal_saved_mid_rollout_carries_its_category(
 ) -> None:
     """The fallback read of meals.restaurant_id carries the Category too."""
     session.execute(
-        text("UPDATE restaurants SET category = 'drinks' WHERE id = :id"), {"id": restaurant}
+        text("UPDATE restaurants SET category = 'boba' WHERE id = :id"), {"id": restaurant}
     )
     meal = session.execute(
         text(
@@ -260,7 +260,7 @@ def test_a_meal_saved_mid_rollout_carries_its_category(
         {"restaurant": restaurant},
     ).scalar_one()
 
-    assert client.get(meal_url(meal)).json()["restaurants"][0]["category"] == "drinks"
+    assert client.get(meal_url(meal)).json()["restaurants"][0]["category"] == "boba"
 
 
 @pytest.mark.parametrize("count", [0, MAX_RESTAURANTS + 1])

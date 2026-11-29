@@ -10,10 +10,12 @@ export const DEFAULT_CATEGORY: RestaurantCategory = "ate_out";
 
 // In the order every list of them is drawn: chips, the picker and a Day's badges.
 // `label` heads a control; `name` sits inside a sentence or a badge, lower case like
-// the "incomplete" badge beside it.
+// the "incomplete" badge beside it. ate_out is shown as Dining: only the label was
+// renamed (ADR 0041, amended), since the stored value is never seen.
 export const CATEGORIES = [
-  { id: "ate_out", label: "Ate out", name: "ate out" },
-  { id: "drinks", label: "Drinks", name: "drinks" },
+  { id: "ate_out", label: "Dining", name: "dining" },
+  { id: "boba", label: "Boba", name: "boba" },
+  { id: "coffee", label: "Coffee", name: "coffee" },
   { id: "dessert", label: "Dessert", name: "dessert" },
 ] as const satisfies readonly {
   id: RestaurantCategory;
@@ -25,9 +27,12 @@ export function categoryName(category: RestaurantCategory) {
   return CATEGORIES.find(({ id }) => id === category)?.name ?? category;
 }
 
-// Reads a Category from a URL, where anything else means no Category.
+// Reads a Category from a URL, where anything else means no Category. drinks was
+// renamed boba (ADR 0041, amended), so a link saved before the rename still opens
+// the same Days.
 export function parseCategory(value: string | null): RestaurantCategory | null {
-  return CATEGORIES.find(({ id }) => id === value)?.id ?? null;
+  const current = value === "drinks" ? "boba" : value;
+  return CATEGORIES.find(({ id }) => id === current)?.id ?? null;
 }
 
 // The Categories some Restaurants have, each once, in CATEGORIES' order, so two

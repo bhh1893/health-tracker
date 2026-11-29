@@ -13,7 +13,7 @@ interface RestaurantLineProps {
 
 // A Restaurant Meal's Restaurants in pink, in the order they were added, wrapping
 // onto more lines as needed (ADR 0034). Each name follows its Category's icon (ADR
-// 0041), so a night of dinner then drinks shows both. The names are one run of
+// 0041), so dinner then boba shows both. The names are one run of
 // text, so a long list wraps like a sentence instead of overflowing.
 export function RestaurantLine({
   restaurants,
@@ -27,8 +27,8 @@ export function RestaurantLine({
         <Fragment key={restaurant.id}>
           {index > 0 && " · "}
           {/* The icon is hidden from screen readers. They hear the Category
-              after the name instead, but only drinks or dessert: almost every
-              Restaurant is ate out, and "(ate out)" after each would be noise. */}
+              after the name instead, but not dining: almost every
+              Restaurant is dining, and "(dining)" after each would be noise. */}
           <span className="mr-1 inline-block align-[-2px]">
             <CategoryIcon category={restaurant.category} />
           </span>

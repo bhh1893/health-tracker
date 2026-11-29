@@ -7,7 +7,7 @@ a fix to the duplicate logic cannot reach only two. `Catalog` holds what differs
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import date
-from typing import Annotated, Any, Literal, Self
+from typing import Annotated, Any, Literal, Self, cast
 from uuid import UUID
 
 from fastapi import APIRouter, HTTPException, Query, Response
@@ -117,10 +117,25 @@ class CatalogItem(CatalogRef):
 
 # What a Restaurant is for, separate from a Meal's label (ADR 0041). It changes no number: a
 # Restaurant Day counts the same whatever its Categories. The same values as the CHECK in
-# migration 0008. drinks is on its way out: it becomes boba once every client knows boba
-# (ADR 0041, amended).
-RestaurantCategory = Literal["ate_out", "drinks", "boba", "coffee", "dessert"]
+# migration 0009, and the only ones the API returns.
+RestaurantCategory = Literal["ate_out", "boba", "coffee", "dessert"]
 DEFAULT_RESTAURANT_CATEGORY: RestaurantCategory = "ate_out"
+
+# drinks was renamed boba (ADR 0041, amended). v1 only changes additively (ADR 0006), so a
+# client may still send it, and it means boba. It is never stored or returned.
+DEPRECATED_DRINKS = "drinks"
+
+
+def renamed_category(value: str) -> RestaurantCategory:
+    return "boba" if value == DEPRECATED_DRINKS else cast(RestaurantCategory, value)
+
+
+# What a client may send for a Category: the four, or the deprecated drinks, read as boba.
+RestaurantCategoryInput = Annotated[
+    RestaurantCategory | Literal["drinks"],
+    AfterValidator(renamed_category),
+    Field(description='"drinks" is deprecated and means "boba"; it is never returned.'),
+]
 
 
 class RestaurantRef(CatalogRef):
@@ -174,14 +189,13 @@ class PutFood(PutItem):
 
 
 class PutRestaurant(PutItem):
-    # Leaving it out means ate out, as on a new Restaurant: a PUT replaces the whole item.
-    # Logging creates Restaurants this way and never sends it (ADR 0041).
-    category: RestaurantCategory = DEFAULT_RESTAURANT_CATEGORY
+    # Leaving it out means ate_out (Dining), as on a new Restaurant: a PUT replaces the whole item.
+    category: RestaurantCategoryInput = DEFAULT_RESTAURANT_CATEGORY
 
 
 class PatchRestaurant(PatchItem):
     # Left out or null keeps it, as for name: a Restaurant always has a Category.
-    category: RestaurantCategory | None = None
+    category: RestaurantCategoryInput | None = None
 
 
 class PatchFood(PatchItem):
