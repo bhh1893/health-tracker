@@ -4,7 +4,7 @@ import { http, HttpResponse } from "msw";
 import { beforeEach, describe, expect, it } from "vitest";
 
 import { App } from "../App";
-import type { CatalogRef } from "../catalog/catalogs";
+import type { RestaurantRef } from "../catalog/catalogs";
 import {
   aMeal,
   aRestaurantMeal,
@@ -31,15 +31,16 @@ function seedApi(...seed: Meal[]) {
 }
 
 // For a Restaurant Catalog beyond the one `cafe`.
-function seedRestaurants(restaurants: CatalogRef[], ...seed: Meal[]) {
+function seedRestaurants(restaurants: RestaurantRef[], ...seed: Meal[]) {
   api = fakeMealApi(seed, undefined, restaurants);
   server.use(...api.handlers);
 }
 
-const aRestaurant = (n: number, name: string): CatalogRef => ({
+const aRestaurant = (n: number, name: string): RestaurantRef => ({
   id: `0190a000-0000-7000-8000-0000000002${String(n).padStart(2, "0")}`,
   name,
   archived: false,
+  category: "ate_out",
 });
 const tacos = aRestaurant(2, "Taco Stand");
 const noodles = aRestaurant(3, "Noodle Bar");
@@ -133,7 +134,7 @@ describe("the Day total", () => {
     expect(total).toHaveTextContent("2,130 cal");
     expect(total).toHaveTextContent("P 120 g · C 250 g · F 70 g");
     expect(total).not.toHaveTextContent("Incomplete");
-    expect(total).not.toHaveTextContent("ate out");
+    expect(total).not.toHaveTextContent("dining");
   });
 
   it("badges an Incomplete Day and says the real total is higher", async () => {
@@ -164,12 +165,37 @@ describe("the Day total", () => {
     ).toHaveAttribute("aria-pressed", "true");
   });
 
+  it("names each Category of a Restaurant Day in the Day total", async () => {
+    const bar: RestaurantRef = {
+      ...tacos,
+      name: "Corner Bar",
+      category: "boba",
+    };
+    seedRestaurants(
+      [cafe, bar],
+      aRestaurantMeal([bar], { id: "a" }),
+      aRestaurantMeal([cafe], { id: "b" }),
+    );
+    renderAt(PAST_URL, <MealsWindow />);
+
+    const total = await dayTotal();
+
+    // In the fixed order, not the order the Meals came in (ADR 0041).
+    await waitFor(() => {
+      expect(
+        within(total)
+          .getAllByText(/^(dining|boba|coffee|dessert)$/)
+          .map((badge) => badge.textContent),
+      ).toEqual(["dining", "boba"]);
+    });
+  });
+
   it("marks a Restaurant Day, with the flat value and no macros", async () => {
     seedApi(aMeal({ id: "a" }), aRestaurantMeal([cafe], { id: "b" }));
     renderAt(PAST_URL, <MealsWindow />);
 
     const total = await dayTotal();
-    expect(within(total).getByText("ate out")).toBeInTheDocument();
+    expect(within(total).getByText("dining")).toBeInTheDocument();
     expect(total).toHaveTextContent("Not tracking, has become a cheat day.");
     // No numbers: the flat value would read like a real count.
     expect(total).not.toHaveTextContent(
