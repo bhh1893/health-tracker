@@ -811,6 +811,8 @@
                 "enum": [
                   "ate_out",
                   "drinks",
+                  "boba",
+                  "coffee",
                   "dessert"
                 ],
                 "type": "string"
@@ -1113,6 +1115,8 @@
             "enum": [
               "ate_out",
               "drinks",
+              "boba",
+              "coffee",
               "dessert"
             ],
             "title": "Category",
@@ -1248,6 +1252,8 @@
             "enum": [
               "ate_out",
               "drinks",
+              "boba",
+              "coffee",
               "dessert"
             ],
             "title": "Category",
@@ -1362,6 +1368,8 @@
             "enum": [
               "ate_out",
               "drinks",
+              "boba",
+              "coffee",
               "dessert"
             ],
             "title": "Category",
@@ -3557,6 +3565,8 @@
                   "enum": [
                     "ate_out",
                     "drinks",
+                    "boba",
+                    "coffee",
                     "dessert"
                   ],
                   "type": "string"

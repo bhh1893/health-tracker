@@ -156,3 +156,30 @@ def test_restaurant_category_migration_makes_every_restaurant_ate_out(
     owner.dispose()
 
     assert categories == ["ate_out"]
+
+
+def test_boba_and_coffee_expand_moves_no_row(empty_database: dict[str, URL]) -> None:
+    """0008 only adds: a drinks Restaurant stays drinks until the contract step (ADR 0041)."""
+    alembic_upgrade(empty_database["app"], "0007")
+    owner = create_engine(empty_database["app"])
+    with owner.begin() as connection:
+        connection.execute(
+            text(
+                "INSERT INTO restaurants (user_id, name, category) "
+                "SELECT id, 'Corner pub', 'drinks' FROM users"
+            )
+        )
+
+    alembic_upgrade(empty_database["app"], "0008")
+
+    with owner.begin() as connection:
+        before = connection.execute(text("SELECT category FROM restaurants")).scalars().all()
+        connection.execute(
+            text(
+                "INSERT INTO restaurants (user_id, name, category) "
+                "SELECT id, 'Tea house', 'boba' FROM users"
+            )
+        )
+    owner.dispose()
+
+    assert before == ["drinks"]
