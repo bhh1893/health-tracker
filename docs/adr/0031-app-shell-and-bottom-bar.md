@@ -10,6 +10,8 @@ status: accepted
 
 **Amended by ADR 0035:** the bar is cream, its active tab brown.
 
+**Amended by ADR 0044:** the bar has four tabs, Home | History | Visuals | Profile, and `/dashboards` redirects to `/visuals`.
+
 ## Shape
 
 - **Routes.** Add keeps `/exercise` and `/meals`; `/` still lands on `/exercise`. History is `/history` (the dashboard) and `/history/search`. Profile is `/profile` and its sub-pages.

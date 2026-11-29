@@ -54,11 +54,9 @@ const categories = ({ meals }: MealDay) =>
 
 // Stands in for GET /meal-days. Like the API it filters by the inclusive range, by
 // `q` ignoring case and by `category`, answers newest first, and pages by whole Days. Its cursor
-// is the last Day sent, which the screen must treat as opaque. Also answers the
-// closed Dashboard's reads, and keeps them apart in `dashboard`.
+// is the last Day sent, which the screen must treat as opaque.
 function fakeMealDaysApi(days: MealDay[]) {
   const requests: URL[] = [];
-  const dashboard: URL[] = [];
   server.use(
     http.get("*/api/v1/meal-days", ({ request }) => {
       const url = new URL(request.url);
@@ -85,17 +83,8 @@ function fakeMealDaysApi(days: MealDay[]) {
         next_cursor: kept.length > limit ? (items.at(-1)?.day ?? null) : null,
       });
     }),
-    // The closed Dashboard's row reads the Range's average.
-    http.get("*/api/v1/days", ({ request }) => {
-      dashboard.push(new URL(request.url));
-      return HttpResponse.json([]);
-    }),
-    http.get("*/api/v1/meals", ({ request }) => {
-      dashboard.push(new URL(request.url));
-      return HttpResponse.json({ items: [], next_cursor: null });
-    }),
   );
-  return Object.assign(requests, { dashboard });
+  return requests;
 }
 
 // jsdom has no layout, so stand in an observer that always sees its target, as if
@@ -345,7 +334,7 @@ const marks = () =>
   Array.from(recentDays().querySelectorAll("mark"), (mark) => mark.textContent);
 
 describe("the Meals filter", () => {
-  it("keeps only the Days with a matching Food or Restaurant, and leaves the Dashboard alone", async () => {
+  it("keeps only the Days with a matching Food or Restaurant", async () => {
     const requests = fakeMealDaysApi([
       chickenDay(daysAgo(1)),
       foodsDay(daysAgo(2)),
@@ -370,11 +359,6 @@ describe("the Meals filter", () => {
         { exact: false },
       ),
     ).toHaveTextContent(/^2 Days with/);
-    // The filter never narrows the Dashboard (ADR 0033).
-    expect(requests.dashboard.length).toBeGreaterThan(0);
-    for (const request of requests.dashboard) {
-      expect(request.searchParams.has("q")).toBe(false);
-    }
   });
 
   it("opens a filtered link on its Days, every match marked whatever its case", async () => {

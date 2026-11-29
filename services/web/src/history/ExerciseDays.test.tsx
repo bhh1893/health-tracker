@@ -95,7 +95,7 @@ const benchUrl = `id=${bench.id}&name=Bench+Press`;
 describe("Exercise with nothing picked", () => {
   it("shows only the picker, recent chips and the prompt, and reads no Sessions", async () => {
     const requests = fakeExerciseApi([aSession(daysAgo(1), [135])]);
-    renderAt("/history?tab=exercise&dash=open", <HistoryScreen />);
+    renderAt("/history?tab=exercise", <HistoryScreen />);
 
     const chips = await screen.findByRole("group", {
       name: "Recent Exercises",
@@ -230,15 +230,13 @@ describe("Exercise Recent Days", () => {
 
   it("clears the pick with ×, back to the chips and the prompt", async () => {
     fakeExerciseApi([aSession(daysAgo(1), [135])]);
-    renderAt(`/history?range=90d&${benchUrl}&dash=open`, <HistoryScreen />);
+    renderAt(`/history?range=90d&${benchUrl}`, <HistoryScreen />);
     await screen.findByRole("button", { name: formatDayTitle(daysAgo(1)) });
 
     await userEvent.click(screen.getByRole("button", { name: "Clear" }));
 
     // `tab` is written now: with no Exercise, the reader would open Meals.
-    expect(url()).toHaveTextContent(
-      /^\/history\?tab=exercise&range=90d&dash=open$/,
-    );
+    expect(url()).toHaveTextContent(/^\/history\?tab=exercise&range=90d$/);
     expect(picker()).toHaveValue("");
     expect(screen.getByText(prompt)).toBeInTheDocument();
     expect(

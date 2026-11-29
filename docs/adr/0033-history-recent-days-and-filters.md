@@ -8,6 +8,8 @@ History becomes one screen per kind that answers both "what happened?" and "how 
 
 **Amended by ADR 0035:** the Ate out pill and the Restaurant Day's point are pink, not orange.
 
+**Amended by ADR 0044:** the Dashboard section and `dash` leave History for the Visuals tab; History is the pinned frame and Recent Days.
+
 ## Shape
 
 ### One screen, one URL

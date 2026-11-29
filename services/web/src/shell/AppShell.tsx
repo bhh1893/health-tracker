@@ -18,6 +18,13 @@ const ICONS: Record<Tab, ReactNode> = {
       <path d="M5 9v11a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9" />
     </>
   ),
+  // A trend line on axes: how it is going.
+  visuals: (
+    <>
+      <path d="M4 20V4M4 20h16" />
+      <path d="m7 15 4-4 3 3 5-6" />
+    </>
+  ),
   profile: (
     <>
       <circle cx="12" cy="8" r="4" />
@@ -73,7 +80,7 @@ export function AppShell() {
                 // Tapping the tab you are on resets it to its root.
                 to={isActive ? root : memory[id]}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex w-20 flex-col items-center justify-center gap-0.5 rounded-full px-3 py-1.5 text-xs ${
+                className={`flex w-18 flex-col items-center justify-center gap-0.5 rounded-full px-3 py-1.5 text-xs ${
                   isActive
                     ? "bg-action-soft font-semibold text-on-inset"
                     : "text-faint"
