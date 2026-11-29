@@ -71,10 +71,10 @@ CASES = (
         "/meal-days?q=diner",
         ("meals_user_day", "restaurants_name_trgm", "meal_restaurants_user_restaurant"),
     ),
-    # About a tenth of a User's Restaurants are drinks: the uncommon case a filter is for.
+    # About a tenth of a User's Restaurants are boba: the uncommon case a filter is for.
     Case(
         "Meal Days filtered by Category",
-        "/meal-days?category=drinks",
+        "/meal-days?category=boba",
         ("meals_user_day", "meal_restaurants_user_restaurant"),
     ),
     Case("Sets on a Day", "/exercise-entries?from={day}&to={day}", ("exercise_entries_user_day",)),

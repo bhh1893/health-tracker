@@ -28,9 +28,9 @@ const item = (
 
 const restaurants = [
   item("Golden diner", { category: "ate_out" }),
-  item("Corner bar", { category: "drinks" }),
+  item("Corner bar", { category: "boba" }),
   item("Gelato stand", { category: "dessert" }),
-  item("Old pub", { category: "drinks", archived: true }),
+  item("Old pub", { category: "boba", archived: true }),
 ];
 
 const chicken = item("Chicken breast", { nutrition });
@@ -76,8 +76,8 @@ describe("filterItems", () => {
     const of = (filters: Partial<CatalogFilters>) =>
       filterItems(restaurants, { ...none, ...filters }).map(({ name }) => name);
 
-    expect(of({ category: "drinks" })).toEqual(["Corner bar"]);
-    expect(of({ category: "drinks", archived: true })).toEqual([
+    expect(of({ category: "boba" })).toEqual(["Corner bar"]);
+    expect(of({ category: "boba", archived: true })).toEqual([
       "Corner bar",
       "Old pub",
     ]);
@@ -91,13 +91,13 @@ describe("the URL", () => {
       q: "chicken soup",
       archived: true,
       missing: true,
-      category: "drinks" as const,
+      category: "boba" as const,
     };
 
     const params = toSearchParams(filters);
 
     expect(params.toString()).toBe(
-      "q=chicken+soup&archived=1&missing=1&category=drinks",
+      "q=chicken+soup&archived=1&missing=1&category=boba",
     );
     expect(parseFilters(params, { nutrition: true, category: true })).toEqual(
       filters,
@@ -116,7 +116,7 @@ describe("the URL", () => {
   });
 
   it("ignores ?category= on a Catalog without Categories", () => {
-    const params = new URLSearchParams("category=drinks");
+    const params = new URLSearchParams("category=boba");
 
     expect(parseFilters(params, foods).category).toBeNull();
   });
