@@ -928,7 +928,7 @@ def test_a_new_restaurant_is_ate_out(client: TestClient) -> None:
     assert client.get(restaurant_url(restaurant)).json()["category"] == "ate_out"
 
 
-@pytest.mark.parametrize("category", ["ate_out", "drinks", "dessert"])
+@pytest.mark.parametrize("category", ["ate_out", "drinks", "boba", "coffee", "dessert"])
 def test_put_sets_the_category(client: TestClient, category: str) -> None:
     restaurant = uuid7()
 

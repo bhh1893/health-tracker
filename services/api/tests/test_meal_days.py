@@ -341,6 +341,17 @@ def test_category_never_finds_another_users_restaurant(
     assert days(client, category="drinks") == []
 
 
+def test_category_filters_boba_and_coffee(client: TestClient) -> None:
+    """ADR 0041, amended: the two new Categories filter like the first three."""
+    tea = restaurant_of(client, "Tea house", "boba")
+    roaster = restaurant_of(client, "Roaster", "coffee")
+    eat_out(client, "2026-11-01", tea)
+    eat_out(client, "2026-11-02", roaster)
+
+    assert days(client, category="boba") == ["2026-11-01"]
+    assert days(client, category="coffee") == ["2026-11-02"]
+
+
 @pytest.mark.parametrize("category", ["bar", "Drinks", ""])
 def test_an_unknown_category_is_invalid(client: TestClient, category: str) -> None:
     response = client.get("/api/v1/meal-days", params={"category": category})

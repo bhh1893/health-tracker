@@ -700,7 +700,7 @@ export interface components {
             /** Archived */
             archived?: boolean | null;
             /** Category */
-            category?: ("ate_out" | "drinks" | "dessert") | null;
+            category?: ("ate_out" | "drinks" | "boba" | "coffee" | "dessert") | null;
             /** Name */
             name?: string | null;
         };
@@ -811,7 +811,7 @@ export interface components {
              * @default ate_out
              * @enum {string}
              */
-            category: "ate_out" | "drinks" | "dessert";
+            category: "ate_out" | "drinks" | "boba" | "coffee" | "dessert";
             /** Name */
             name: string;
         };
@@ -863,7 +863,7 @@ export interface components {
              * Category
              * @enum {string}
              */
-            category: "ate_out" | "drinks" | "dessert";
+            category: "ate_out" | "drinks" | "boba" | "coffee" | "dessert";
             /**
              * Id
              * Format: uuid
@@ -919,7 +919,7 @@ export interface components {
              * Category
              * @enum {string}
              */
-            category: "ate_out" | "drinks" | "dessert";
+            category: "ate_out" | "drinks" | "boba" | "coffee" | "dessert";
             /**
              * Id
              * Format: uuid
@@ -2428,7 +2428,7 @@ export interface operations {
                 from?: string | null;
                 to?: string | null;
                 q?: string;
-                category?: ("ate_out" | "drinks" | "dessert") | null;
+                category?: ("ate_out" | "drinks" | "boba" | "coffee" | "dessert") | null;
                 cursor?: string | null;
                 limit?: number;
             };

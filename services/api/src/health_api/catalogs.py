@@ -116,9 +116,10 @@ class CatalogItem(CatalogRef):
 
 
 # What a Restaurant is for, separate from a Meal's label (ADR 0041). It changes no number: a
-# Restaurant Day counts the same whatever its Categories. The same three values as the CHECK
-# in migration 0007.
-RestaurantCategory = Literal["ate_out", "drinks", "dessert"]
+# Restaurant Day counts the same whatever its Categories. The same values as the CHECK in
+# migration 0008. drinks is on its way out: it becomes boba once every client knows boba
+# (ADR 0041, amended).
+RestaurantCategory = Literal["ate_out", "drinks", "boba", "coffee", "dessert"]
 DEFAULT_RESTAURANT_CATEGORY: RestaurantCategory = "ate_out"
 
 

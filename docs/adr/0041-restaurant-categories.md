@@ -47,3 +47,19 @@ Every Restaurant gets one Category, **ate out**, **drinks** or **dessert**, sepa
 - Every existing Restaurant starts as ate out. Bars and dessert shops must be changed by hand once in Profile.
 - A Restaurant's Category is current, not historical: changing it relabels every past Meal there, the same way renaming does.
 - Two deploys, in order: `api` (column, fields, filter), then `web`. `web` deployed first would send `?category=` to an `api` that ignores it.
+
+## Amendment: boba and coffee
+
+Changed 2026-11-29 by the owner. The Categories become **ate out**, **boba**, **coffee** and **dessert**: drinks is renamed boba, and coffee is new. Every Restaurant saved as drinks becomes boba. The Restaurants page, the sheet and History show four chips and four options in that order.
+
+- **Icons:** ate out keeps the fork and knife; boba is a cup with a straw and pearls, coffee a takeaway cup, dessert a single-scoop cone. `web` keeps them in a `Record` keyed by Category, so a Category without an icon fails the type check instead of drawing nothing. A drumstick for ate out is still open.
+- **A real rename, not a new label.** The stored and returned value becomes `boba`, so the database, the API and URLs say what they mean. Within `/api/v1` (ADR 0006) a published value cannot just go away, so `"drinks"` stays accepted on `PUT`, `PATCH` and `GET /meal-days?category=`, meaning boba, and is never returned again. A `/history?category=drinks` link opens Boba.
+- **Expand, then contract** (ADR 0034's pattern), because the migration job runs before new pods start and the old pods keep serving meanwhile:
+  1. **Expand (`api`):** migration 0008 also allows `boba` and `coffee`. No row moves. `api` accepts and returns all five values, so an old pod never reads one it does not know.
+  2. **Contract (`api` and `web` together):** migration 0009 moves `drinks` to `boba` and stops allowing `drinks`. `api` stops returning it and maps it to boba on input. `web` shows the four. Pods still on step 1 already know boba, so the rollout reads cleanly.
+
+### Considered
+
+- **Keep `drinks` and only show "Boba".** No migration and no rollout risk, but `drinks` would mean boba in the database, the API and every URL for good. Rejected by the owner.
+- **One step.** Moving rows in the same deploy that teaches `api` about boba makes old pods fail every read of a moved Restaurant until they are replaced.
+- **Hold `drinks` in the CHECK through the contract deploy too.** That would close one last gap: during the contract rollout, an old pod asked to set a Restaurant to drinks writes `drinks` and the new CHECK refuses it (a 500). It takes a third deploy to close a minute-long window for one rare action, so it is accepted instead.
