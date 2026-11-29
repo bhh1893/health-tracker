@@ -111,6 +111,11 @@ Passing probes stay filtered out. Retention is whatever kubelet log rotation kee
 | Sign-up flood | Brake level 1, then level 2 | ADR 0026 runbook |
 | Traffic flood | "Under Attack" mode | `cloudflare.md` |
 | Path-owning account compromised | Recover the account, then rotate everything it could reach | Provider's recovery, then `secrets.md` |
+| Leaked `api` Garage key (ADR 0041) | Rotate it | `secrets.md` |
+
+### Meal Photos (ADR 0041)
+
+Meal Photos add a new kind of data (pictures, originals that may carry GPS) and put Garage in the request path. ADR 0041 holds their threat rows: cross-User reads, cache leaks, polyglot files, decompression bombs, a Pillow exploit inside `api` (accepted), storage and memory exhaustion, plain HTTP to Garage (accepted), unencrypted copies on the dev VM and the PC (accepted), and a leaked Garage key.
 
 ### When to revisit
 
