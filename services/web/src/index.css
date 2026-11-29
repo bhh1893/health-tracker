@@ -23,18 +23,18 @@
   --color-edge: #dccbbe; /* derived: a hairline between or around things */
   --color-field: #c4afa3; /* derived: an input's border, stronger than an edge */
   --color-disabled: #c4afa3; /* derived */
-  --color-ink: #79685f;
-  --color-muted: #79685f;
-  --color-faint: #79685f;
+  --color-ink: #54443c;
+  --color-muted: #54443c;
+  --color-faint: #54443c;
 
   /* Ivory: a toggle's track, a stat tile, a selected tab, a Day row. */
   --color-inset: #e8ddcb;
   --color-action-soft: #e8ddcb;
-  --color-on-inset: #66563f; /* text on ivory */
+  --color-on-inset: #4e4030; /* text on ivory */
 
   /* Brown: every control that is not about Food or Restaurants. */
   --color-action: #8b6a5b; /* fills, borders, icons */
-  --color-action-ink: #79685f; /* brown-role text on cream: links, titles */
+  --color-action-ink: #54443c; /* brown-role text on cream: links, titles */
   --color-action-pressed: #6f5447; /* derived */
   --color-on-fill: #ffffff; /* text on a brown or red fill */
 
