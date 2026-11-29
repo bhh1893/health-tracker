@@ -808,14 +808,22 @@
           "category": {
             "anyOf": [
               {
-                "enum": [
-                  "ate_out",
-                  "drinks",
-                  "boba",
-                  "coffee",
-                  "dessert"
+                "anyOf": [
+                  {
+                    "enum": [
+                      "ate_out",
+                      "boba",
+                      "coffee",
+                      "dessert"
+                    ],
+                    "type": "string"
+                  },
+                  {
+                    "const": "drinks",
+                    "type": "string"
+                  }
                 ],
-                "type": "string"
+                "description": "\"drinks\" is deprecated and means \"boba\"; it is never returned."
               },
               {
                 "type": "null"
@@ -1111,16 +1119,24 @@
             "type": "boolean"
           },
           "category": {
-            "default": "ate_out",
-            "enum": [
-              "ate_out",
-              "drinks",
-              "boba",
-              "coffee",
-              "dessert"
+            "anyOf": [
+              {
+                "enum": [
+                  "ate_out",
+                  "boba",
+                  "coffee",
+                  "dessert"
+                ],
+                "type": "string"
+              },
+              {
+                "const": "drinks",
+                "type": "string"
+              }
             ],
-            "title": "Category",
-            "type": "string"
+            "default": "ate_out",
+            "description": "\"drinks\" is deprecated and means \"boba\"; it is never returned.",
+            "title": "Category"
           },
           "name": {
             "maxLength": 200,
@@ -1251,7 +1267,6 @@
           "category": {
             "enum": [
               "ate_out",
-              "drinks",
               "boba",
               "coffee",
               "dessert"
@@ -1367,7 +1382,6 @@
           "category": {
             "enum": [
               "ate_out",
-              "drinks",
               "boba",
               "coffee",
               "dessert"
@@ -3562,14 +3576,22 @@
             "schema": {
               "anyOf": [
                 {
-                  "enum": [
-                    "ate_out",
-                    "drinks",
-                    "boba",
-                    "coffee",
-                    "dessert"
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "ate_out",
+                        "boba",
+                        "coffee",
+                        "dessert"
+                      ],
+                      "type": "string"
+                    },
+                    {
+                      "const": "drinks",
+                      "type": "string"
+                    }
                   ],
-                  "type": "string"
+                  "description": "\"drinks\" is deprecated and means \"boba\"; it is never returned."
                 },
                 {
                   "type": "null"

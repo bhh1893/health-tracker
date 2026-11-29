@@ -150,7 +150,7 @@ interface DayRowProps {
   // The Home window the arrow opens the Day in: "/meals" or "/exercise".
   homePath: "/meals" | "/exercise";
   // On a Restaurant Day, its Restaurants' Categories (ADR 0041): each drawn as its
-  // icon after the title, and read out after it, e.g. "ate out, drinks".
+  // icon after the title, and read out after it, e.g. "ate out, boba".
   categories?: readonly RestaurantCategory[];
   children: ReactNode;
 }

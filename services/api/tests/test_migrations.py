@@ -183,3 +183,29 @@ def test_boba_and_coffee_expand_moves_no_row(empty_database: dict[str, URL]) -> 
     owner.dispose()
 
     assert before == ["drinks"]
+
+
+def test_boba_and_coffee_contract_moves_drinks_to_boba(empty_database: dict[str, URL]) -> None:
+    """0009 renames drinks to boba in place and leaves every other Category alone."""
+    alembic_upgrade(empty_database["app"], "0008")
+    owner = create_engine(empty_database["app"])
+    with owner.begin() as connection:
+        connection.execute(
+            text(
+                """
+                INSERT INTO restaurants (user_id, name, category)
+                SELECT users.id, r.name, r.category FROM users,
+                    (VALUES ('Corner pub', 'drinks'), ('Diner', 'ate_out'), ('Roaster', 'coffee'))
+                    AS r (name, category)
+                """
+            )
+        )
+
+    alembic_upgrade(empty_database["app"])
+
+    with owner.connect() as connection:
+        rows = connection.execute(text("SELECT name, category FROM restaurants ORDER BY name"))
+        categories = {name: category for name, category in rows}
+    owner.dispose()
+
+    assert categories == {"Corner pub": "boba", "Diner": "ate_out", "Roaster": "coffee"}

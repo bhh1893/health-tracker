@@ -78,7 +78,7 @@ const pub = {
   name: "Corner Pub",
   archived: false,
   last_used_day: "2026-11-01",
-  category: "drinks" as const,
+  category: "boba" as const,
 };
 
 function restaurants() {
@@ -553,12 +553,25 @@ describe("Restaurant Categories on Profile", () => {
       ).getByRole("button", { name: new RegExp(name) }),
     );
 
+  it("offers the four Categories in order, on the page and in the sheet", async () => {
+    restaurants();
+    renderAt("/profile/restaurants", <App />);
+    await rows("Restaurants");
+    const sheet = await openRow("Golden Diner", "Restaurants");
+
+    expect(
+      within(within(sheet).getByRole("radiogroup", { name: "Category" }))
+        .getAllByRole("radio")
+        .map((option) => option.textContent),
+    ).toEqual(["Ate out", "Boba", "Coffee", "Dessert"]);
+  });
+
   it("tags each Restaurant with its Category", async () => {
     restaurants();
     renderAt("/profile/restaurants", <App />);
 
     expect((await tag("Golden Diner")).getByText("ate out")).toBeVisible();
-    expect((await tag("Corner Pub")).getByText("drinks")).toBeVisible();
+    expect((await tag("Corner Pub")).getByText("boba")).toBeVisible();
   });
 
   it("filters by one Category at a time and keeps it in the URL", async () => {
@@ -566,10 +579,10 @@ describe("Restaurant Categories on Profile", () => {
     renderAt("/profile/restaurants", <App />);
     await rows("Restaurants");
 
-    await userEvent.click(screen.getByRole("button", { name: "Drinks" }));
+    await userEvent.click(screen.getByRole("button", { name: "Boba" }));
 
     expect(await rows("Restaurants")).toEqual(["Corner Pub"]);
-    expect(url()).toBe("/profile/restaurants?category=drinks");
+    expect(url()).toBe("/profile/restaurants?category=boba");
 
     await userEvent.click(screen.getByRole("button", { name: "Dessert" }));
     expect(
@@ -663,7 +676,7 @@ describe("Restaurant Categories on Profile", () => {
       within(sheet).queryByRole("radiogroup", { name: "Category" }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: "Drinks" }),
+      screen.queryByRole("button", { name: "Boba" }),
     ).not.toBeInTheDocument();
   });
 });
