@@ -12,6 +12,7 @@ import { SearchRedirect } from "./history/SearchRedirect";
 import { MealsWindow } from "./meals/MealsWindow";
 import { CatalogPage } from "./profile/CatalogPage";
 import { ProfileScreen } from "./profile/ProfileScreen";
+import { VisualsScreen } from "./visuals/VisualsScreen";
 import { WindowLayout } from "./screens/WindowLayout";
 import { AppShell } from "./shell/AppShell";
 import { RedirectKeepingQuery } from "./shell/RedirectKeepingQuery";
@@ -81,12 +82,13 @@ export function App() {
     <Routes>
       <Route path="/" element={<Navigate to="/meals" replace />} />
       {/* Old paths, kept forever (ADR 0031). Search's URLs are translated, not
-          passed through, since History reads its params differently (ADR 0033). */}
+          passed through, since History reads its params differently (ADR 0033).
+          The Dashboards' pass through: Visuals reads them as they were (ADR 0044). */}
       <Route path="/search" element={<SearchRedirect />} />
       <Route path="/history/search" element={<SearchRedirect />} />
       <Route
         path="/dashboards"
-        element={<RedirectKeepingQuery to="/history" />}
+        element={<RedirectKeepingQuery to="/visuals" />}
       />
       <Route element={<AppShell />}>
         {/* Add */}
@@ -95,9 +97,10 @@ export function App() {
           <Route path="/meals" element={<MealsWindow />} />
         </Route>
         {/* History */}
-        {/* The chart library loads only when its Dashboard section opens
-            (ADR 0033), so the screen itself ships with the app. */}
         <Route path="/history" element={<HistoryScreen />} />
+        {/* Visuals. The chart library loads only on the first visit (ADR 0044);
+            the screen's frame ships with the app, so it draws at once. */}
+        <Route path="/visuals" element={<VisualsScreen />} />
         {/* Profile */}
         <Route path="/profile" element={<ProfileScreen />} />
         {CATALOGS.map((catalog) => (

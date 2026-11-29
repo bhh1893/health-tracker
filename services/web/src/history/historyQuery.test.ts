@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import {
   parseHistory,
-  rangeStart,
   toHistoryParams,
   type HistoryQuery,
 } from "./historyQuery";
@@ -10,14 +9,13 @@ import {
 const parse = (search: string) => parseHistory(new URLSearchParams(search));
 
 describe("History in the URL", () => {
-  it("defaults to Meals over 30 days, with nothing picked and the Dashboard closed", () => {
+  it("defaults to Meals over 30 days, with nothing picked", () => {
     expect(parse("")).toEqual({
       tab: "meals",
       range: "30d",
       exercise: null,
       q: "",
       category: null,
-      dash: false,
     });
   });
 
@@ -31,7 +29,7 @@ describe("History in the URL", () => {
   it("reads each choice", () => {
     expect(
       parse(
-        "tab=meals&range=1y&id=e1&name=Bench+Press&q=chicken&category=boba&dash=open",
+        "tab=meals&range=1y&id=e1&name=Bench+Press&q=chicken&category=boba",
       ),
     ).toEqual({
       tab: "meals",
@@ -39,7 +37,6 @@ describe("History in the URL", () => {
       exercise: { id: "e1", name: "Bench Press" },
       q: "chicken",
       category: "boba",
-      dash: true,
     });
   });
 
@@ -48,14 +45,19 @@ describe("History in the URL", () => {
   });
 
   it("falls back field by field on a hand-edited URL", () => {
-    expect(parse("tab=sleep&range=2w&id=e1&category=brunch&dash=yes")).toEqual({
+    expect(parse("tab=sleep&range=2w&id=e1&category=brunch")).toEqual({
       tab: "exercise",
       range: "30d",
       exercise: { id: "e1", name: "" },
       q: "",
       category: null,
-      dash: false,
     });
+  });
+
+  it("ignores the dash from before the Dashboard moved to Visuals", () => {
+    expect(toHistoryParams(parse("range=90d&dash=open")).toString()).toBe(
+      "range=90d",
+    );
   });
 
   it("trims the filter, so a blank one is no filter", () => {
@@ -70,7 +72,6 @@ describe("History in the URL", () => {
       exercise: null,
       q: "",
       category: null,
-      dash: false,
     };
     const bench = { id: "e1", name: "Bench Press" };
     expect(toHistoryParams(plain).toString()).toBe("");
@@ -92,17 +93,16 @@ describe("History in the URL", () => {
         exercise: bench,
         q: "BBQ & chicken",
         category: "dessert",
-        dash: true,
       }).toString(),
     ).toBe(
-      "tab=meals&range=all&id=e1&name=Bench+Press&q=BBQ+%26+chicken&category=dessert&dash=open",
+      "tab=meals&range=all&id=e1&name=Bench+Press&q=BBQ+%26+chicken&category=dessert",
     );
   });
 
   it.each([
     "",
     "tab=exercise",
-    "range=90d&dash=open",
+    "range=90d",
     "id=e1&name=Squat",
     "tab=meals&range=90d&id=e1&name=Squat",
     "q=chicken",
@@ -112,19 +112,5 @@ describe("History in the URL", () => {
   ])("round-trips %j", (search) => {
     const query = parse(search);
     expect(parse(toHistoryParams(query).toString())).toEqual(query);
-  });
-});
-
-describe("rangeStart", () => {
-  it("counts today as one of the Days", () => {
-    expect(rangeStart("7d", "2026-11-15")).toBe("2026-11-09");
-    expect(rangeStart("30d", "2026-11-15")).toBe("2026-10-17");
-    expect(rangeStart("60d", "2026-11-15")).toBe("2026-09-17");
-    expect(rangeStart("90d", "2026-11-15")).toBe("2026-08-18");
-    expect(rangeStart("1y", "2026-11-15")).toBe("2025-11-16");
-  });
-
-  it("has no start for all of history", () => {
-    expect(rangeStart("all", "2026-11-15")).toBeNull();
   });
 });

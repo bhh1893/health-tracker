@@ -243,6 +243,31 @@ describe("the shell", () => {
     expect(tab("Home")).not.toHaveAttribute("aria-current");
   });
 
+  it("orders the bar Home, History, Visuals, Profile", async () => {
+    renderAt("/meals");
+
+    const nav = await screen.findByRole("navigation", { name: "Tabs" });
+
+    expect(
+      within(nav)
+        .getAllByRole("link")
+        .map((link) => link.textContent),
+    ).toEqual(["Home", "History", "Visuals", "Profile"]);
+  });
+
+  it("opens Visuals from the bar", async () => {
+    server.use(http.get("*/api/v1/days", () => HttpResponse.json([])));
+    renderAt("/exercise");
+
+    await userEvent.click(await findTab("Visuals"));
+
+    expect(
+      await screen.findByRole("heading", { level: 1, name: "Visuals" }),
+    ).toBeInTheDocument();
+    expect(tab("Visuals")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByLabelText("url")).toHaveTextContent(/^\/visuals$/);
+  });
+
   it("opens Profile from the bar", async () => {
     renderAt("/exercise");
 
@@ -254,12 +279,13 @@ describe("the shell", () => {
     expect(screen.getByLabelText("url")).toHaveTextContent("/profile");
   });
 
-  it("sends the old /dashboards to /history, query included", async () => {
+  it("sends the old /dashboards to /visuals, query included", async () => {
+    server.use(http.get("*/api/v1/days", () => HttpResponse.json([])));
     renderAt("/dashboards?tab=meals&range=90d");
 
-    expect(await findTab("History")).toHaveAttribute("aria-current", "page");
+    expect(await findTab("Visuals")).toHaveAttribute("aria-current", "page");
     expect(screen.getByLabelText("url")).toHaveTextContent(
-      "/history?tab=meals&range=90d",
+      "/visuals?tab=meals&range=90d",
     );
   });
 
@@ -307,22 +333,26 @@ describe("the shell", () => {
     expect(screen.getByLabelText("url")).toHaveTextContent(/^\/meals$/);
   });
 
-  it("returns History with its Dashboard still open", async () => {
+  it("returns Visuals to its Range, apart from History's", async () => {
     server.use(http.get("*/api/v1/days", () => HttpResponse.json([])));
-    renderAt("/history");
+    renderAt("/visuals");
 
-    await userEvent.click(
-      await screen.findByRole("button", { name: /^Dashboard/ }),
+    await userEvent.selectOptions(
+      await screen.findByRole("combobox", { name: "Range" }),
+      "90 days",
     );
-    await userEvent.click(tab("Home"));
-    await userEvent.click(await findTab("History"));
+    await userEvent.click(tab("History"));
+
+    // Each tab keeps its own Range (ADR 0044).
+    expect(await screen.findByRole("combobox", { name: "Range" })).toHaveValue(
+      "30d",
+    );
+
+    await userEvent.click(tab("Visuals"));
 
     expect(screen.getByLabelText("url")).toHaveTextContent(
-      /^\/history\?dash=open$/,
+      /^\/visuals\?range=90d$/,
     );
-    expect(
-      await screen.findByRole("button", { name: /^Dashboard/ }),
-    ).toHaveAttribute("aria-expanded", "true");
   });
 
   it("shows Problem Details when the API refuses a call", async () => {
