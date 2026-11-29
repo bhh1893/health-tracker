@@ -726,3 +726,9 @@ Tech terms defined while teaching, one line each. Domain language lives in `GLOS
 - **File signature (magic bytes)**: the first bytes of a file that identify its format (JPEG starts `FF D8 FF`), checked without decoding the rest.
 - **sRGB vs Display P3**: two colour ranges; sRGB is the web's default, P3 is wider and what iPhones shoot in, so converting P3 to sRGB slightly dulls the most saturated colours.
 - **Canvas (`<canvas>`)**: a browser drawing surface holding only pixels; drawing an image onto it and exporting with `toBlob` makes a new image with no metadata.
+- **Polyglot file**: one file that is valid as two formats at once (a JPEG that is also HTML), dangerous when a browser can be made to read it as the other format.
+- **`X-Content-Type-Options: nosniff`**: a response header that tells the browser to trust `Content-Type` and never guess the format from the bytes, which stops a polyglot from being run as HTML or script.
+- **`415 Unsupported Media Type`**: the HTTP status for a body whose format the server refuses, as opposed to `422` for a body of the right format that fails validation.
+- **`507 Insufficient Storage`**: the HTTP status for a request the server cannot complete because its storage is full; retrying does not help until space is freed.
+- **Semaphore (upload slots)**: a counter of N permits; work takes one before starting and returns it after, so at most N run at once and the rest wait.
+- **LVM (logical volume)**: Linux's layer between disks and filesystems; a volume group pools disk space, logical volumes are carved from it, and `lvextend -r` grows one and its filesystem while it is mounted.
