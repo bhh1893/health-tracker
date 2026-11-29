@@ -563,14 +563,14 @@ describe("Restaurant Categories on Profile", () => {
       within(within(sheet).getByRole("radiogroup", { name: "Category" }))
         .getAllByRole("radio")
         .map((option) => option.textContent),
-    ).toEqual(["Ate out", "Boba", "Coffee", "Dessert"]);
+    ).toEqual(["Dining", "Boba", "Coffee", "Dessert"]);
   });
 
   it("tags each Restaurant with its Category", async () => {
     restaurants();
     renderAt("/profile/restaurants", <App />);
 
-    expect((await tag("Golden Diner")).getByText("ate out")).toBeVisible();
+    expect((await tag("Golden Diner")).getByText("dining")).toBeVisible();
     expect((await tag("Corner Pub")).getByText("boba")).toBeVisible();
   });
 
@@ -601,9 +601,7 @@ describe("Restaurant Categories on Profile", () => {
 
     const sheet = await openRow("Golden Diner", "Restaurants");
     const picker = within(sheet).getByRole("radiogroup", { name: "Category" });
-    expect(
-      within(picker).getByRole("radio", { name: "Ate out" }),
-    ).toBeChecked();
+    expect(within(picker).getByRole("radio", { name: "Dining" })).toBeChecked();
     await userEvent.click(
       within(picker).getByRole("radio", { name: "Dessert" }),
     );
@@ -638,7 +636,7 @@ describe("Restaurant Categories on Profile", () => {
     expect(api.writes).toEqual([]);
   });
 
-  it("creates a Restaurant with the Category picked, ate out unless changed", async () => {
+  it("creates a Restaurant with the Category picked, dining unless changed", async () => {
     const api = restaurants();
     renderAt("/profile/restaurants", <App />);
     await rows("Restaurants");

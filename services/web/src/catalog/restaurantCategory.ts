@@ -10,9 +10,10 @@ export const DEFAULT_CATEGORY: RestaurantCategory = "ate_out";
 
 // In the order every list of them is drawn: chips, the picker and a Day's badges.
 // `label` heads a control; `name` sits inside a sentence or a badge, lower case like
-// the "incomplete" badge beside it.
+// the "incomplete" badge beside it. ate_out is shown as Dining: only the label was
+// renamed (ADR 0041, amended), since the stored value is never seen.
 export const CATEGORIES = [
-  { id: "ate_out", label: "Ate out", name: "ate out" },
+  { id: "ate_out", label: "Dining", name: "dining" },
   { id: "boba", label: "Boba", name: "boba" },
   { id: "coffee", label: "Coffee", name: "coffee" },
   { id: "dessert", label: "Dessert", name: "dessert" },

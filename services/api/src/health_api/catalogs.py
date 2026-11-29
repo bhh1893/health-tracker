@@ -189,7 +189,7 @@ class PutFood(PutItem):
 
 
 class PutRestaurant(PutItem):
-    # Leaving it out means ate out, as on a new Restaurant: a PUT replaces the whole item.
+    # Leaving it out means ate_out (Dining), as on a new Restaurant: a PUT replaces the whole item.
     category: RestaurantCategoryInput = DEFAULT_RESTAURANT_CATEGORY
 
 

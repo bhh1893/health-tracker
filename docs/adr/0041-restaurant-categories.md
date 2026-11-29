@@ -52,7 +52,8 @@ Every Restaurant gets one Category, **ate out**, **drinks** or **dessert**, sepa
 
 Changed 2026-11-29 by the owner. The Categories become **ate out**, **boba**, **coffee** and **dessert**: drinks is renamed boba, and coffee is new. Every Restaurant saved as drinks becomes boba. The Restaurants page, the sheet and History show four chips and four options in that order.
 
-- **Icons:** ate out keeps the fork and knife; boba is a cup with a straw and pearls, coffee a takeaway cup, dessert a single-scoop cone. `web` keeps them in a `Record` keyed by Category, so a Category without an icon fails the type check instead of drawing nothing. A drumstick for ate out is still open.
+- **Dining:** ate out is shown as **Dining**, a noun like the other three. Only the label changes: the stored and returned value stays `ate_out`, since no one sees it and renaming it would take another expand and contract.
+- **Icons:** dining keeps the fork and knife; boba is a cup with a straw and pearls, coffee a takeaway cup, dessert a single-scoop cone. `web` keeps them in a `Record` keyed by Category, so a Category without an icon fails the type check instead of drawing nothing. A drumstick was tried for dining and turned down.
 - **A real rename, not a new label.** The stored and returned value becomes `boba`, so the database, the API and URLs say what they mean. Within `/api/v1` (ADR 0006) a published value cannot just go away, so `"drinks"` stays accepted on `PUT`, `PATCH` and `GET /meal-days?category=`, meaning boba, and is never returned again. A `/history?category=drinks` link opens Boba.
 - **Expand, then contract** (ADR 0034's pattern), because the migration job runs before new pods start and the old pods keep serving meanwhile:
   1. **Expand (`api`):** migration 0008 also allows `boba` and `coffee`. No row moves. `api` accepts and returns all five values, so an old pod never reads one it does not know.

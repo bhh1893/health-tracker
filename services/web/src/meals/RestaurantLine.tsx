@@ -27,8 +27,8 @@ export function RestaurantLine({
         <Fragment key={restaurant.id}>
           {index > 0 && " · "}
           {/* The icon is hidden from screen readers. They hear the Category
-              after the name instead, but not ate out: almost every
-              Restaurant is ate out, and "(ate out)" after each would be noise. */}
+              after the name instead, but not dining: almost every
+              Restaurant is dining, and "(dining)" after each would be noise. */}
           <span className="mr-1 inline-block align-[-2px]">
             <CategoryIcon category={restaurant.category} />
           </span>

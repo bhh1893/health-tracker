@@ -202,20 +202,20 @@ describe("Meals Recent Days", () => {
     ).toEqual(["Oats · Oats", "Banana"]);
   });
 
-  it("marks only a Restaurant Day as ate out, with its Restaurant", async () => {
+  it("marks only a Restaurant Day as dining, with its Restaurant", async () => {
     fakeMealDaysApi([restaurantDay(daysAgo(1)), foodsDay(daysAgo(2))]);
     renderAt("/history", <HistoryScreen />);
 
     expect(
       await screen.findByRole("button", {
-        name: `${formatDayTitle(daysAgo(1))}, ate out`,
+        name: `${formatDayTitle(daysAgo(1))}, dining`,
       }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: formatDayTitle(daysAgo(2)) }),
     ).toBeInTheDocument();
     expect(
-      within(recentDays()).getAllByRole("button", { name: /, ate out$/ }),
+      within(recentDays()).getAllByRole("button", { name: /, dining$/ }),
     ).toHaveLength(1);
     expect(within(recentDays()).getByText(cafe.name)).toBeInTheDocument();
   });
@@ -400,7 +400,7 @@ describe("the Meals filter", () => {
     ).toEqual(["Oats · Chicken breast"]);
     await userEvent.click(
       screen.getByRole("button", {
-        name: `${formatDayTitle(daysAgo(3))}, ate out`,
+        name: `${formatDayTitle(daysAgo(3))}, dining`,
       }),
     );
     // Every Restaurant of the Meal, in order, and the match is in the second.
@@ -494,7 +494,7 @@ describe("Restaurant Categories", () => {
 
     expect(
       await screen.findByRole("button", {
-        name: `${formatDayTitle(daysAgo(1))}, ate out, boba`,
+        name: `${formatDayTitle(daysAgo(1))}, dining, boba`,
       }),
     ).toBeInTheDocument();
     expect(
@@ -504,12 +504,12 @@ describe("Restaurant Categories", () => {
     ).toBeInTheDocument();
   });
 
-  it("names a Restaurant's Category to a screen reader, unless it is ate out", async () => {
+  it("names a Restaurant's Category to a screen reader, unless it is dining", async () => {
     fakeMealDaysApi([nightOut(daysAgo(1))]);
     renderAt("/history", <HistoryScreen />);
 
     await userEvent.click(
-      await screen.findByRole("button", { name: /, ate out, boba$/ }),
+      await screen.findByRole("button", { name: /, dining, boba$/ }),
     );
 
     expect(
@@ -532,7 +532,7 @@ describe("Restaurant Categories", () => {
     await waitFor(() => {
       expect(rowButtons()).toHaveLength(1);
     });
-    expect(rowButtons()[0]).toHaveAccessibleName(/, ate out, boba$/);
+    expect(rowButtons()[0]).toHaveAccessibleName(/, dining, boba$/);
     expect(requests.at(-1)?.searchParams.get("category")).toBe("boba");
     expect(within(recentDays()).getByText("1 Day with boba")).toBeVisible();
 
