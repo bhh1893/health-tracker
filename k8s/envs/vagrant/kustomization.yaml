@@ -14,4 +14,4 @@ images:
   - name: ghcr.io/bhh1893/health-tracker-api
     newTag: "6e8f4b49236cda464a1bfe94c3a8be4f9ad5d5b6"
   - name: ghcr.io/bhh1893/health-tracker-web
-    newTag: "6e8f4b49236cda464a1bfe94c3a8be4f9ad5d5b6"
+    newTag: "4debc14887b302f71cdc7e22bcc0dc341b0b0db0"
